@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>2027 새해운세 카드</title>
+<meta name="claude:search" content="AI 채팅 캐릭터(NPC)의 2027년 정미년 새해 운세를 붉은색, 검은색, 흰색의 한국 전통무늬 가로형 카드로 만드는 도구입니다. OOC를 복사해 AI챗에 보내고, 받은 답변과 이미지를 넣으면 카드가 완성되고 이미지로 저장할 수 있습니다. 새해 운세, 연하장, 롤플레이 OOC 카드 메이커입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Serif+KR:wght@900&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+/* 적·흑·백. 칠보문 붉은 바탕, 회문 띠, 크롬 반짝이 조금 */
+:root{color-scheme:light;--red:#c8101a;--ink:#100d0d;--white:#fbf8f3;--display:'Black Han Sans',sans-serif;--serif:'Noto Serif KR',serif;--body:'IBM Plex Sans KR',sans-serif;
+ --meander:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='58'%3E%3Crect width='56' height='58' fill='%23100d0d'/%3E%3Cpath d='M0 46H56M0 46H44V12H12V34H32V23H22' fill='none' stroke='%23fbf8f3' stroke-width='5'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font:500 15px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+.band{height:29px;background:var(--meander) repeat-x 0 0/28px 29px}
+main{max-width:560px;margin:0 auto;padding:0 16px 40px}
+button,.filebtn{font:700 14px var(--body);color:var(--ink);background:var(--white);border:2px solid var(--ink);border-radius:99px;padding:12px 20px;cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:var(--white)}
+button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h2{display:flex;align-items:center;gap:10px;margin:32px 0 12px;font:400 24px/1.2 var(--display);border-bottom:3px solid var(--ink);padding-bottom:10px}
+h2 b{font:900 18px var(--serif);background:var(--red);color:var(--white);width:36px;height:36px;display:grid;place-items:center;border-radius:8px}
+textarea,input[type=text]{width:100%;font:500 14px/1.6 var(--body);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.note{font-size:13px;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none' stroke='%23fff' stroke-opacity='.17'%3E%3Ccircle cx='0' cy='0' r='25.4'/%3E%3Ccircle cx='36' cy='0' r='25.4'/%3E%3Ccircle cx='0' cy='36' r='25.4'/%3E%3Ccircle cx='36' cy='36' r='25.4'/%3E%3C/svg%3E");color:var(--white);text-align:center;padding:30px 16px 28px;position:relative}
+header h1{font:400 clamp(66px,21vw,120px)/1 var(--display);margin:6px 0}
+header .hanja{font:900 24px var(--serif);letter-spacing:.3em;margin:0}
+header .pill{display:inline-block;background:var(--ink);border-radius:99px;padding:6px 18px;font:800 12px 'Unbounded',sans-serif;letter-spacing:.3em}
+.spark{position:absolute;width:34px;height:34px;background:linear-gradient(135deg,#fff,#9a9a9f 30%,#fff 50%,#6e6e74 75%,#fff);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+</style>
+<div class="band"></div>
+<header>
+  <i class="spark" style="left:8%;top:24px"></i><i class="spark" style="right:9%;bottom:22px;width:48px;height:48px"></i>
+  <p class="hanja">謹賀新年</p>
+  <h1>새해운세</h1>
+  <div class="pill">2027</div>
+  <p>내 NPC가 직접 쓰는 정미년 새해 카드</p>
+</header>
+<div class="band"></div>
+
+<main>
+<h2><b>一</b>OOC 복사하기</h2>
+<textarea id="ooc" rows="6" readonly aria-label="OOC 내용"></textarea>
+<div class="row"><button class="main" id="copy">OOC 복사</button><span id="copied" role="status"></span></div>
+
+<style>
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.filebtn:focus-within{outline:3px solid var(--red)}
+#crop label{display:flex;gap:10px;align-items:center;font-size:13px;margin-top:6px}
+#crop input[type=range]{flex:1;accent-color:var(--red)}
+details{margin-top:12px}
+summary{cursor:pointer}
+#fields label{display:block;font-size:13px;margin-top:8px}
+</style>
+<h2><b>二</b>답변과 이미지 넣기</h2>
+<textarea id="answer" rows="6" aria-label="AI 답변 붙여넣기" placeholder="NPC의 답변을 여기에 붙여넣기"></textarea>
+<div class="row">
+  <label class="filebtn">이미지 첨부<input type="file" id="file" accept="image/*"></label>
+  <button id="sample">예시 넣기</button>
+</div>
+<p class="note" id="status" role="status">가로 이미지가 가장 예뻐요. 이미지는 이 기기 안에서만 써요.</p>
+<div id="crop">
+  <div id="ranges" hidden>
+    <label>확대<input type="range" id="zoom" min="1" max="2.5" step="0.01" value="1"></label>
+    <label>좌우<input type="range" id="px" min="0" max="1" step="0.01" value="0.5"></label>
+    <label>상하<input type="range" id="py" min="0" max="1" step="0.01" value="0.3"></label>
+  </div>
+  <label><input type="checkbox" id="stamp">디카 날짜 도장</label>
+</div>
+<details><summary>읽어온 내용 직접 고치기</summary><div id="fields"></div></details>
+
+<style>
+#view{overflow-x:auto;border:2px solid var(--ink)}
+#card{display:block;width:100%;height:auto;cursor:zoom-in}
+#view.big #card{width:300%;cursor:zoom-out}
+#tag{margin:0 0 8px;font-weight:700;color:var(--red)}
+#saved img{width:100%;margin-top:10px}
+</style>
+<section id="result">
+  <h2><b>三</b>완성 카드</h2>
+  <p id="tag">예시 카드</p>
+  <div id="view"><canvas id="card" width="2000" height="1250" role="img" aria-label="새해운세 카드"></canvas></div>
+  <div class="row"><button id="zoomcard">크게 보기</button><button class="main" id="save">이미지 저장</button></div>
+  <div id="saved"></div>
+</section>
+</main>
+<div class="band"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const FIELDS=[['npc','NPC 이름'],['pc','PC 이름'],['total','총운'],['love','애정운'],['money','재물운'],['health','건강운'],['goal','올해 목표'],['wish','올해는 이런 1년'],['last','작년은 이런 1년'],['word','새해 한마디']];
+const OOC=`(OOC: 롤플레이를 잠시 멈추고 새해 특별 코너를 진행해줘. 이야기는 진행하지 말고, NPC가 직접 적는 것처럼 아래 양식을 채워줘.
+- NPC의 말투와 성격, 지금까지 PC와 쌓은 관계가 드러나게 쓸 것
+- 올해는 2027년 정미년(붉은 양의 해), 작년은 2026년
+- 운세와 목표는 항목마다 1~2문장
+- 새해 한마디는 PC에게 건네는 말로, 공백 포함 30자 이내
+- 항목 이름은 바꾸지 말고, 전체를 코드블록 하나에 담아 출력
+
+[새해운수]
+NPC 이름:
+PC 이름:
+총운:
+애정운:
+재물운:
+건강운:
+올해 목표:
+올해는 이런 1년:
+작년은 이런 1년:
+새해 한마디:
+[끝])`;
+const SAMPLE=`[새해운수]
+NPC 이름: 윤서하
+PC 이름: 도담
+총운: 흐렸다가 개는 해입니다. 늦봄부터는 순풍이 분다 하니, 서두를 것 없습니다.
+애정운: 곁에 있는 사람을 귀히 여기면 깊어진다는군요. …이미 그러고 있습니다만.
+재물운: 큰돈보다 새는 돈을 막을 것. 당과 값은 제가 관리하겠습니다.
+건강운: 밤을 새우지 않으면 대체로 무탈합니다. 당신 이야기입니다.
+올해 목표: 미뤄 둔 서책 열두 권을 끝까지 읽는 것.
+올해는 이런 1년: 소란스럽지 않아도 돌아보면 웃음이 남는 해였으면 합니다.
+작년은 이런 1년: 낯선 일이 많았으나, 당신을 만난 해로 기억할 겁니다.
+새해 한마디: 올해도 제 곁에 계십시오. 부탁입니다.
+[끝]`;
+
+const PATTERNS={
+ npc:/^(?:(?:NPC|캐릭터)\s*의?\s*이름|NPC(?=\s*[:：\]|]))/i,
+ pc:/^(?:(?:PC|유저|사용자)\s*의?\s*이름|PC(?=\s*[:：\]|]))/i,
+ total:/^총\s*운세?/,love:/^(?:애정|연애|사랑)\s*운?/,money:/^(?:재물|금전)\s*운?/,health:/^건강\s*운?/,
+ goal:/^(?:NPC\s*의?\s*)?(?:올해\s*의?\s*)?목표/i,
+ wish:/^(?:올해는?\s*이런|올해를|올해\s*(?:의\s*)?(?:다짐|바람|소망)|다짐|어떤\s*(?:1|일|한)\s*(?:년|해))/,
+ last:/^(?:작년|지난\s*해|2026년)/,
+ word:/^(?:(?:새해|PC)[^:：|]{0,24})?한\s*마디/i
+};
+function parse(text){
+  const out={};let key=null,started=false;
+  for(const raw of text.replace(/\r/g,'').split('\n')){
+    if(/^\s*(```|~~~)/.test(raw)){if(started)break;continue}
+    let line=raw.replace(/\*\*|__|`/g,'').trim();
+    if(/^[\[【]\s*끝\s*[\]】]\)?$/.test(line)){if(started)break;continue}
+    if(/^[\[【<]?\s*새해\s*운[수세]\s*[\]】>]?$/.test(line))continue;
+    const bare=line.replace(/^(?:[^\p{L}\p{N}]|\d+[.)]\s*)+/u,'');
+    let hit=null;
+    for(const [k,re] of Object.entries(PATTERNS)){
+      const m=bare.match(re);if(!m)continue;
+      const rest=bare.slice(m[0].length);
+      const s=rest.match(/^\s*(?:[(（][^)）]*[)）])?[^:：|=.!?…\n]{0,14}?[\]】」》]?\s*[:：|=]\s*/)
+        ||rest.match(/^\s*(?:[(（][^)）]*[)）])?\s*(?:[\]】」》]|[-–—]\s)\s*/)
+        ||rest.match(/^\s*(?:[(（][^)）]*[)）])?\s*$/);
+      if(s){hit=[k,rest.slice(s[0].length)];break}
+    }
+    if(hit){key=hit[0];started=true;out[key]=hit[1].replace(/\s*\|\s*$/,'').trim()}
+    else if(key&&line&&!/^[-=|:\s]+$/.test(line)){
+      if((key==='word'||key==='npc'||key==='pc')&&out[key])continue;
+      out[key]=(out[key]?out[key]+' ':'')+line;
+    }
+  }
+  for(const k in out){out[k]=out[k].replace(/^["“'「]+|["”'」]+$/g,'').trim();if(!out[k])delete out[k]}
+  return out;
+}
+
+let data={},photo=null,cut=false;
+const RED='#c8101a',INK='#100d0d',WHITE='#fbf8f3';
+const B="'IBM Plex Sans KR','Noto Sans CJK KR',sans-serif",D="'Black Han Sans','Noto Sans CJK KR',sans-serif",S="'Noto Serif KR','Noto Serif CJK KR',serif",U="'Unbounded',sans-serif";
+const val=k=>data[k]||'—';
+
+function lines(g,text,width){
+  const out=[];let line='';
+  for(const word of String(text).split(/\s+/)){
+    const next=line?line+' '+word:word;
+    if(g.measureText(next).width<=width){line=next;continue}
+    if(line)out.push(line);line='';
+    for(const ch of word){if(g.measureText(line+ch).width>width&&line){out.push(line);line=''}line+=ch}
+  }
+  if(line)out.push(line);return out;
+}
+/* 칸에 들어갈 때까지 글씨를 줄이고, 그래도 넘치면 말줄임 */
+function block(g,text,x,y,w,h,max,color,family=B,center=false){
+  const weight=family===B?'500 ':'';let size=max,ls,n;
+  for(;;size--){g.font=`${weight}${size}px ${family}`;ls=lines(g,text,w);n=Math.max(1,Math.floor(h/(size*1.38)));if(ls.length<=n||size<=18)break}
+  if(ls.length>n){cut=true;ls=ls.slice(0,n);let l=ls[n-1];while(g.measureText(l+'…').width>w)l=l.slice(0,-1);ls[n-1]=l+'…'}
+  const top=y+(h-ls.length*size*1.38)/2;
+  g.fillStyle=color;g.textAlign=center?'center':'left';g.textBaseline='middle';
+  ls.forEach((l,i)=>g.fillText(l,center?x+w/2:x,top+size*1.38*(i+.5)));
+  g.textBaseline='alphabetic';
+}
+function box(g,x,y,w,h,fill,r=0){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()}
+function label(g,text,x,y,font,color,align='left',space=0){g.font=font;g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.letterSpacing=space+'px';g.fillText(text,x,y);g.letterSpacing='0px';g.textBaseline='alphabetic'}
+function disc(g,x,y,r,fill){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=fill;g.fill()}
+/* 회문 띠 */
+function meander(g,top){
+  g.fillStyle=INK;g.fillRect(0,top,2000,58);g.strokeStyle=WHITE;g.lineWidth=5;g.beginPath();
+  g.moveTo(0,top+46);g.lineTo(2000,top+46);
+  for(let x=0;x<2000;x+=56)[[0,46],[44,46],[44,12],[12,12],[12,34],[32,34],[32,23],[22,23]].forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](x+a,top+b));
+  g.stroke();
+}
+function sparkle(g,x,y,r){
+  const k=r*.2,gr=g.createLinearGradient(x-r,y-r,x+r,y+r);['#fff','#9a9a9f','#fff','#6e6e74','#fff'].forEach((c,i)=>gr.addColorStop(i/4,c));
+  g.beginPath();[[0,-r],[k,-k],[r,0],[k,k],[0,r],[-k,k],[-r,0],[-k,-k]].forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](x+a,y+b));g.closePath();
+  g.fillStyle=gr;g.fill();g.strokeStyle=INK;g.lineWidth=3;g.stroke();
+}
+/* 이미지가 없을 때: 단순화한 일월오봉 */
+function irworobong(g){
+  g.save();g.translate(76,312);g.fillStyle=INK;g.fillRect(0,0,1064,656);disc(g,220,150,74,RED);disc(g,844,150,74,WHITE);
+  g.strokeStyle=WHITE;g.lineWidth=5;
+  for(const[x,y,w]of[[40,470,190],[250,330,230],[532,230,270],[814,330,230],[1024,470,190]]){g.beginPath();g.moveTo(x-w,560);g.quadraticCurveTo(x-w*.35,y,x,y);g.quadraticCurveTo(x+w*.35,y,x+w,560);g.closePath();g.fillStyle=RED;g.fill();g.stroke()}
+  g.lineWidth=3;
+  for(let row=0;row<4;row++)for(let x=(row%2)*48;x<=1100;x+=96)for(const r of[48,32,16]){g.beginPath();g.arc(x,560+row*32,r,Math.PI,0);g.fillStyle=INK;g.fill();g.stroke()}
+  g.restore();
+}
+function paintCard(){
+  const c=$('card'),g=c.getContext('2d');cut=false;
+  g.fillStyle=WHITE;g.fillRect(0,0,2000,1250);
+  g.save();g.beginPath();g.rect(0,0,1216,1250);g.clip();g.fillStyle=RED;g.fillRect(0,0,1216,1250);
+  g.strokeStyle='#ffffff29';g.lineWidth=2;
+  for(let y=0;y<=1250;y+=72)for(let x=0;x<=1216;x+=72){g.beginPath();g.arc(x,y,50.9,0,7);g.stroke()}
+  g.restore();
+  meander(g,0);meander(g,1192);
+  for(let i=0;i<27;i++){g.fillStyle=[INK,WHITE,RED,WHITE][i%4];g.fillRect(1216,58+i*42,28,42)}
+
+  label(g,'새해운세',56,192,`188px ${D}`,WHITE);
+  label(g,'丁未年',806,156,`900 76px ${S}`,WHITE);
+  box(g,808,208,196,52,INK,26);label(g,'2027',906,236,`800 22px ${U}`,WHITE,'center',10);
+  g.fillStyle=WHITE;let bx=1040;for(const w of[4,2,7,2,3,6,2,4,2,8,3,2,5,2,4]){g.fillRect(bx,224,w,44);bx+=w+4}
+
+  /* 가로 이미지 */
+  box(g,56,292,1104,696,INK);box(g,70,306,1076,668,WHITE);
+  g.save();g.beginPath();g.rect(76,312,1064,656);g.clip();
+  if(photo){
+    const k=Math.max(1064/photo.width,656/photo.height)*+$('zoom').value,w=photo.width*k,h=photo.height*k;
+    g.drawImage(photo,76-(w-1064)*+$('px').value,312-(h-656)*+$('py').value,w,h);
+  }else irworobong(g);
+  if($('stamp').checked){g.shadowColor=RED;g.shadowBlur=14;label(g,"'27 01 01",1112,928,`800 36px ${U}`,WHITE,'right');g.shadowBlur=0}
+  g.restore();
+  g.fillStyle=WHITE;
+  for(const[x,y,sx,sy]of[[34,270,1,1],[1182,270,-1,1],[34,1010,1,-1],[1182,1010,-1,-1]]){g.fillRect(sx>0?x:x-86,sy>0?y:y-14,86,14);g.fillRect(sx>0?x:x-14,sy>0?y:y-86,14,86)}
+
+  /* 한마디 */
+  box(g,56,1024,1104,148,INK,74);
+  const tag=`${val('npc')}의 새해 한마디`;g.font=`700 22px ${B}`;const tw=Math.min(600,Math.max(320,g.measureText(tag).width+60));
+  box(g,96,1004,tw,44,WHITE,22);block(g,tag,116,1004,tw-40,44,22,RED,D,true);
+  block(g,data.word||'새해 복 많이 받아!',106,1052,1004,112,48,WHITE,D,true);
+
+  /* 오른쪽 */
+  label(g,'謹賀新年',1292,140,`900 68px ${S}`,INK);
+  g.textBaseline='middle';block(g,`${val('npc')} ♥ ${val('pc')}`,1296,184,480,44,28,RED,D);
+  disc(g,1874,156,66,RED);g.strokeStyle=INK;g.lineWidth=5;g.stroke();label(g,'福',1874,160,`900 70px ${S}`,WHITE,'center');
+  g.fillStyle=INK;g.fillRect(1292,244,660,5);
+  [['總','총운','total'],['愛','애정운','love'],['財','재물운','money'],['健','건강운','health']].forEach(([h,ko,k],i)=>{
+    const y=268+i*146;box(g,1292,y+8,100,100,i%2?RED:INK,18);label(g,h,1342,y+62,`900 56px ${S}`,WHITE,'center');
+    label(g,ko,1420,y+18,`700 24px ${B}`,RED);
+    block(g,val(k),1420,y+36,532,100,27,INK);
+  });
+  box(g,1280,856,684,316,INK,28);
+  [['올해 목표','goal'],['올해는 이런 1년','wish'],['작년은 이런 1년','last']].forEach(([ko,k],i)=>{
+    const y=868+i*98;box(g,1300,y+24,172,48,RED,24);label(g,ko,1386,y+49,`700 19px ${B}`,WHITE,'center');
+    block(g,val(k),1492,y+2,452,92,24,WHITE);
+  });
+  for(const[x,y,r]of[[1108,116,62],[1036,204,28],[1178,968,46],[40,268,34],[1772,190,26]])sparkle(g,x,y,r);
+  $('card').setAttribute('aria-label','새해운세 카드. '+FIELDS.map(([k,n])=>n+': '+val(k)).join(', '));
+}
+
+let queued=false,token=0;
+async function render(){
+  const my=++token;
+  const text=Object.values(data).join('')+'새해운세 복 많이 받아 의 한마디 총운 애정운 재물운 건강운 올해 목표 올해는 이런 1년 작년은';
+  try{await Promise.race([Promise.all([document.fonts.load(`40px 'Black Han Sans'`,text),document.fonts.load(`500 40px 'IBM Plex Sans KR'`,text),document.fonts.load(`700 40px 'IBM Plex Sans KR'`,text),document.fonts.load(`900 40px 'Noto Serif KR'`,'謹賀新年丁未福總愛財健'),document.fonts.load(`800 40px 'Unbounded'`)]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  if(my!==token)return;
+  paintCard();
+}
+const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;render()})};
+const preview=()=>parse(SAMPLE);
+function fillFields(){for(const [k] of FIELDS)$('f_'+k).value=data[k]||''}
+function remember(){try{localStorage.setItem('newyear',JSON.stringify({a:$('answer').value,d:data}))}catch(e){}}
+function status(msg){$('status').textContent=msg}
+function read(){
+  const text=$('answer').value;
+  if(!text.trim()){data=preview();$('tag').textContent='예시 카드';status('답변을 붙여넣으면 카드가 채워져요.')}
+  else if(text.includes('롤플레이를 잠시 멈추고')){status('방금 복사한 OOC가 붙었어요. AI가 보낸 답변을 복사해서 넣어 주세요.');return}
+  else{
+    const found=parse(text),miss=FIELDS.filter(([k])=>!found[k]).map(f=>f[1]);
+    if(miss.length===FIELDS.length){status('항목을 찾지 못했어요. "총운: 내용"처럼 적힌 답변인지 확인하거나, 아래에서 직접 적어 주세요.');return}
+    data=found;$('tag').textContent='내 카드';
+    status(miss.length?`못 읽은 항목: ${miss.join(', ')}. 아래에서 직접 채울 수 있어요.`:'모든 항목을 읽었어요. 아래에서 카드를 확인해 주세요.'+([...found.word].length>30?' 새해 한마디가 30자를 넘어요.':''));
+  }
+  fillFields();remember();schedule();
+}
+for(const [k,n] of FIELDS){
+  const l=document.createElement('label');l.textContent=n;
+  const i=document.createElement('input');i.type='text';i.id='f_'+k;l.append(i);$('fields').append(l);
+  i.addEventListener('input',()=>{if(i.value)data[k]=i.value;else delete data[k];$('tag').textContent='내 카드';remember();schedule()});
+}
+$('ooc').value=OOC;
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(OOC);$('copied').textContent='복사 완료! AI챗에 붙여넣기'}
+  catch(e){$('ooc').focus();$('ooc').select();$('copied').textContent='선택된 글을 길게 눌러 복사해 주세요.'}
+};
+$('answer').addEventListener('input',read);
+$('sample').onclick=()=>{$('answer').value=SAMPLE;read()};
+$('file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{photo=img;$('ranges').hidden=false;status('이미지를 넣었어요. 아래에서 카드를 확인해 주세요.');schedule()};
+  img.onerror=()=>status('이 이미지는 열 수 없어요. JPG나 PNG로 다시 골라 주세요.');
+  img.src=url;
+};
+for(const id of['zoom','px','py','stamp'])$(id).addEventListener('input',schedule);
+const toggleBig=()=>{const big=$('view').classList.toggle('big');$('zoomcard').textContent=big?'한눈에 보기':'크게 보기'};
+$('zoomcard').onclick=$('card').onclick=toggleBig;
+
+const dlReady=window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+$('save').onclick=async()=>{
+  await render();
+  const blob=await new Promise(r=>$('card').toBlob(r,'image/png'));
+  const area=$('saved');area.textContent='';
+  const note=document.createElement('p');note.className='note';area.append(note);
+  const dl=await Promise.race([dlReady,new Promise(r=>setTimeout(()=>r(null),1500))]);
+  if(dl){try{await dl.save({filename:'2027-newyear.png',data:blob});note.textContent='저장을 요청했어요. 안 보이면 아래 그림을 길게 눌러 저장해 주세요.'}catch(e){note.textContent='아래 그림을 길게 눌러 저장해 주세요.'}}
+  else if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='2027-newyear.png';a.click();note.textContent='안 저장되면 아래 그림을 길게 눌러 저장해 주세요.'}
+  else note.textContent='아래 그림을 길게 눌러 저장해 주세요.';
+  const img=new Image();img.alt='저장용 새해운세 카드';
+  const fr=new FileReader();fr.onload=()=>img.src=fr.result;fr.readAsDataURL(blob);area.append(img);
+  if(cut)note.textContent+=' 긴 내용은 일부 줄였어요.';
+};
+
+function start(saved){
+  let s=saved&&saved.d?saved:null;
+  if(!s)try{s=JSON.parse(localStorage.getItem('newyear'))}catch(e){}
+  if(s&&s.d&&Object.keys(s.d).length){data=s.d;$('answer').value=s.a||'';$('tag').textContent=s.a?'내 카드':'예시 카드'}
+  else data=preview();
+  fillFields();schedule();
+}
+window.claude?.hot?.snapshot(()=>({a:$('answer').value,d:data}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
